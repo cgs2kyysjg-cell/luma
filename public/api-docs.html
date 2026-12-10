@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma — API documentation</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=10">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -148,7 +148,7 @@
 <body>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a>
+  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale">AT SCALE</a>
@@ -160,17 +160,21 @@
   <a href="/methodology" class="right-link">METHODOLOGY</a>
 </div>
 
+<div class="demo-banner">
+  <strong>PROTOTYPE API</strong> These endpoints return demo data from a simulated 26-week, 50-CHW dataset. Shape and schema are stable; payloads are synthetic.
+</div>
+
 <header>
   <div class="top-bar">
     <span>LUMA · API DOCUMENTATION</span>
-    <span>VERSION 0.1 · BETA</span>
+    <span>VERSION 0.1 · PROTOTYPE</span>
   </div>
   <h1>API REFERENCE.</h1>
   <p class="lede">
-    luma exposes Bayesian-updated health intelligence as a JSON API. Every endpoint returns
-    posteriors, confidence intervals, and methodology references inline so consumers
-    (pharma RWE teams, public-health observers, ministries) can pipe results directly into
-    their own analytics without round-tripping to a UI. This page is the canonical reference.
+    luma's API is designed to expose Bayesian-updated health intelligence as JSON. Every endpoint returns
+    posteriors, confidence intervals, and methodology references inline so future consumers
+    (pharma RWE teams, public-health observers, ministries) could pipe results directly into
+    their own analytics without round-tripping to a UI. This page is the canonical reference for the prototype.
   </p>
 </header>
 
@@ -475,7 +479,7 @@ print(hiv[, c("label", "posterior.mean", "posterior.lower_95ci",
     if (el) el.textContent = baseUrl;
   }
 </script>
-<script src="/assets/luma-fx.js?v=10"></script>
+<script src="/assets/luma-fx.js?v=18"></script>
 
 </body>
 </html>

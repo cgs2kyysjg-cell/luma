@@ -55,6 +55,14 @@ app.set("trust proxy", 1);
 // Twilio sends form-encoded POSTs; Express needs the urlencoded parser.
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
+
+// Block direct hits to investors.html before static middleware can serve it.
+// (Route is disabled further down; this covers direct /investors.html guesses.)
+app.use((req, res, next) => {
+  if (/^\/investors(\.html)?\/?$/i.test(req.path)) return res.status(404).send("Not found");
+  next();
+});
+
 app.use(express.static(path.join(__dirname, "public")));
 
 // ----------------------------------------------------------------------------
@@ -929,12 +937,14 @@ app.get("/api/global/countries", (req, res) => {
 });
 
 // ----------------------------------------------------------------------------
-// /investors — data room
+// /investors — disabled for the public site (SPC application honesty pass).
+// The file is kept in /public but intentionally unrouted so direct URL
+// guesses return 404. Re-enable by uncommenting the route below.
 // ----------------------------------------------------------------------------
 
-app.get("/investors", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "investors.html"));
-});
+// app.get("/investors", (req, res) => {
+//   res.sendFile(path.join(__dirname, "public", "investors.html"));
+// });
 
 // ----------------------------------------------------------------------------
 // Boot

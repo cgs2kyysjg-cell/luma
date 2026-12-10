@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma — global expansion</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=10">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -207,7 +207,7 @@
 <body>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a>
+  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale">AT SCALE</a>
@@ -219,6 +219,10 @@
   <a href="/methodology" class="right-link">METHODOLOGY</a>
 </div>
 
+<div class="demo-banner">
+  <strong>DEMO DATA</strong> Posteriors on this page are computed against published UNAIDS/DHS priors using a simulated 26-week dataset for Lesotho. luma is not yet deployed in any country.
+</div>
+
 <header>
   <div class="top-bar">
     <span>LUMA · GLOBAL EXPANSION</span>
@@ -226,7 +230,7 @@
   </div>
   <h1>SAME FRAMEWORK.<br/><span class="accent">FOUR COUNTRIES.</span></h1>
   <p class="lede">
-    luma's framework — Bayesian projections over CHW-tagged WhatsApp interactions, grounded in published priors — generalises to every country with a stipended CHW network and WhatsApp penetration. Lesotho is live. Botswana, Eswatini, and Malawi are the obvious next three. Each new country becomes one more ministry running primary-care infrastructure without an INGO partner.
+    luma's framework, Bayesian projections over CHW-tagged WhatsApp interactions grounded in published priors, is designed to generalise to every country with a stipended CHW network and WhatsApp penetration. Lesotho is our first focus. Botswana, Eswatini, and Malawi are the obvious next three. Each new country would become one more ministry running primary-care infrastructure without an INGO partner.
   </p>
 </header>
 
@@ -260,7 +264,7 @@
     <h2>Why each country comes next</h2>
 
     <div class="why">
-      <p><strong>Lesotho (live).</strong> Pioneered SSA CHW institutionalisation — 11,000 Village Health Workers professionalised under the 2014 health reform. Highest TB-HIV co-infection rate. Government motivated, geography rural — perfect beachhead.</p>
+      <p><strong>Lesotho (first focus).</strong> Pioneered SSA CHW institutionalisation: 11,000 Village Health Workers professionalised under the 2014 health reform. Highest TB-HIV co-infection rate. Government motivated, geography rural. Natural beachhead for an AI-native services company starting in community health.</p>
     </div>
     <div class="why">
       <p><strong>Botswana (next, ≤6 months).</strong> Wealthier health system, faster procurement. 95% ART coverage means treatment-cascade indicators dominate the conversation — precisely what luma's structured extraction surfaces. Setswana ASR shares phonetic structure with Sesotho — the voice pipeline retunes in days.</p>
@@ -289,7 +293,7 @@
   <span><a href="/methodology">METHODOLOGY</a> · <a href="/api/global/countries">/api/global/countries</a></span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=10"></script>
+<script src="/assets/luma-fx.js?v=18"></script>
 <script>
   function fmtNum(n) { return n == null ? "—" : n.toLocaleString(); }
   function fmtPct(p, d = 1) { return (p == null) ? "—" : (p * 100).toFixed(d) + "%"; }
@@ -310,7 +314,7 @@
     return `
       <div class="ccard ${live ? 'live' : ''}">
         <div class="cname">${name}</div>
-        <div class="cstatus">${live ? 'live · luma deployed' : 'expansion target'}</div>
+        <div class="cstatus">${live ? 'first focus · prototype' : 'future market'}</div>
         <div class="cmeta">
           ${fmtNum(c.population)} people · ${c.chw_label}<br>
           ${c.languages.join(' / ')}
@@ -327,7 +331,7 @@
                  data-tip="Mean::${(priorMean*100).toFixed(1)}%||95% CI::${(priorL*100).toFixed(1)}% – ${(priorU*100).toFixed(1)}%||Source::${c.sources.hiv}"></div>
             <div class="cbar-post"
                  style="left:${pctOf(post.lower_95ci)}%; width:${pctOf(post.upper_95ci - post.lower_95ci)}%;"
-                 data-tip-title="${name} · posterior${live ? ' · LIVE' : ' · prior-only'}"
+                 data-tip-title="${name} · posterior${live ? ' · demo data' : ' · prior-only'}"
                  data-tip="Mean::${(post.mean*100).toFixed(2)}%||95% CI lower::${(post.lower_95ci*100).toFixed(2)}%||95% CI upper::${(post.upper_95ci*100).toFixed(2)}%||Observed trials::${post.observed_trials.toLocaleString()}||HIV cases::${post.observed_successes.toLocaleString()}"></div>
           </div>
           <div class="cbar-x"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div>
@@ -370,7 +374,7 @@
     for (const [name, c] of Object.entries(countries)) {
       const live = c.hiv_posterior.status === "data_dominated";
       html += `<tr>
-        <td class="country">${name}${live ? '<span class="live-badge">live</span>' : ''}</td>
+        <td class="country">${name}${live ? '<span class="live-badge">demo</span>' : ''}</td>
         <td class="num">${fmtNum(c.population)}</td>
         <td class="num">${c.hiv_prevalence_label}</td>
         <td class="num">${fmtNum(c.tb_incidence_per_100k)}</td>

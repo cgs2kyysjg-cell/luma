@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma — methodology</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=10">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -96,7 +96,7 @@
 </style>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a>
+  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale">AT SCALE</a>
@@ -126,11 +126,11 @@
 <h2>What we do</h2>
 
 <p>
-luma's CHW interactions generate <strong>primary data</strong>: real questions, real
+Once deployed, luma's CHW interactions would generate <strong>primary data</strong>: real questions, real
 referrals, real protocol matches. That data is sparse on its own. To produce
 useful district- and country-level estimates, we combine it with
-<strong>published priors</strong> — UNAIDS/WHO/PEPFAR estimates for Lesotho —
-using a Bayesian update.
+<strong>published priors</strong>, UNAIDS/WHO/PEPFAR estimates for Lesotho,
+using a Bayesian update. The dashboards on this site simulate that pipeline with synthetic CHW data.
 </p>
 
 <p>
@@ -210,8 +210,8 @@ weighted average:
 λ = function of sample size (small n → λ near 0)</code></pre>
 
 <p>
-Currently we fix <code>λ = 0.3</code>. This becomes sample-size-adaptive
-as primary data accumulates from active districts.
+Currently we fix <code>λ = 0.3</code>. This would become sample-size-adaptive
+as primary data accumulates from active districts once deployed.
 </p>
 
 <h2>Priors used</h2>
@@ -268,7 +268,7 @@ the <em>framework</em> being correct.
 
 </main>
 
-<script src="/assets/luma-fx.js?v=10"></script>
+<script src="/assets/luma-fx.js?v=18"></script>
 
 <footer>
   <span>LUMA · LESOTHO</span>

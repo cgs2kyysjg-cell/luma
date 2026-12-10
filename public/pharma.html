@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma RWE — for pharma</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=11">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -332,7 +332,7 @@
 <body>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a>
+  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale">AT SCALE</a>
@@ -344,15 +344,19 @@
   <a href="/methodology" class="right-link">METHODOLOGY →</a>
 </div>
 
+<div class="demo-banner">
+  <strong>DEMO DATA</strong> Every pharma surface on this page, including the trial-site selection form and cohort builder, queries a simulated Lesotho dataset. luma has no paying pharma customers or signed data agreements yet.
+</div>
+
 <div class="hero">
   <div class="hero-left">
-    <div class="top-tag">LUMA RWE · BETA · LESOTHO</div>
-    <h1>THE COMMERCIAL LAYER THAT FUNDS THE INDEPENDENCE LAYER.</h1>
+    <div class="top-tag">LUMA RWE · PROTOTYPE · LESOTHO</div>
+    <h1>THE COMMERCIAL LAYER THAT WOULD FUND THE INDEPENDENCE LAYER.</h1>
     <p class="lede">
-      Real-world evidence from sub-Saharan Africa, government-contracted, programmatically accessible.
-      Pharma F100 buys trial-site selection, cohort sizing, and treatment-cascade analytics on luma's
-      CHW interaction data. <strong>Pharma's spend is what lets the government-services tier scale
-      without donor backing</strong> — same operational dataset, two buyer types, one wedge.
+      The design: real-world evidence from sub-Saharan Africa, ministry-aligned, programmatically accessible.
+      Pharma F100 would buy trial-site selection, cohort sizing, and treatment-cascade analytics on luma's
+      CHW interaction data. <strong>The aim is that pharma's spend lets the government-services tier scale
+      without donor backing</strong>, one operational dataset, two buyer types, one wedge.
     </p>
   </div>
 
@@ -361,7 +365,7 @@
     <div class="snap-panel">
       <div class="snap-header">
         <span class="snap-dot"></span>
-        <span class="snap-label">LIVE SNAPSHOT · LESOTHO</span>
+        <span class="snap-label">DEMO SNAPSHOT · LESOTHO</span>
         <span class="snap-time luma-live"><span class="age">synced 0s ago</span></span>
       </div>
       <div class="snap-grid">
@@ -468,8 +472,8 @@
       <div class="desc">
         Pharma X is designing a Phase III dolutegravir formulation switch trial.
         Site selection traditionally relies on facility-reported registers,
-        which lag 6–12 months. luma's posterior cascade gap analytics surface
-        active patient cohorts at district granularity, in real time.
+        which lag 6–12 months. luma's posterior cascade gap analytics are designed
+        to surface active patient cohorts at district granularity, in near-real time.
       </div>
       <div class="what">DELIVERABLE: District-level eligible-patient posteriors (95% CI) + facility contact map.</div>
     </div>
@@ -491,8 +495,8 @@
       <div class="title">Adverse event signal detection for a new long-acting injectable.</div>
       <div class="desc">
         Pharma Z's long-acting cabotegravir rollout includes a post-market
-        safety commitment. CHW interactions surface adherence challenges, side
-        effect patterns, and discontinuation reasons in near-real time —
+        safety commitment. CHW interactions would surface adherence challenges, side
+        effect patterns, and discontinuation reasons in near-real time, as
         classifiable downstream signals well before facility registers report.
       </div>
       <div class="what">DELIVERABLE: Weekly safety signal digest + drill-down API access.</div>
@@ -520,9 +524,8 @@
   <h2 style="color: rgba(255,255,255,0.5);">INTERACTIVE — TRIAL SITE SELECTION</h2>
   <h3 style="color: var(--paper); max-width: 32ch;">Pick a study design. Get district-ranked candidate cohorts back, with Bayesian-derived confidence intervals.</h3>
   <p style="color: rgba(255,255,255,0.7);">
-    The form below queries our live Lesotho dataset. Cohort estimates combine district population,
-    topic prevalence priors, and the CHW-observed concentration factor — same math any subscribing
-    pharma RWE team will pull through the API.
+    The form below queries a simulated Lesotho dataset built from public priors and synthetic CHW interactions. Cohort estimates combine district population,
+    topic prevalence priors, and the CHW-observed concentration factor, which is the same math any future pharma RWE team would pull through the API.
   </p>
 
   <div class="tss-context">
@@ -842,7 +845,7 @@
     <div class="tss-preview">
       <div class="tss-preview-head">
         <span class="live-pip"></span>
-        <span>LIVE API REQUEST</span>
+        <span>API REQUEST (DEMO)</span>
         <button class="copy-btn" id="tss-copy">COPY</button>
       </div>
       <div class="tss-preview-body" id="tss-preview-body">
@@ -861,7 +864,7 @@
 <section class="cb-section" style="background: rgba(66,84,66,0.04); border-top: 1px solid rgba(26,26,26,0.18);">
   <div class="label">INTERACTIVE — COHORT BUILDER</div>
   <h2>Build a cohort. Get the count.</h2>
-  <h3>Eligibility criteria → matched patient population from luma's structured CHW interaction log. Real fields. Downloadable CSV. This is what RWE feasibility looks like at WhatsApp scale.</h3>
+  <h3>Eligibility criteria → matched patient population from luma's interaction schema, shown on simulated data. Downloadable CSV. This is what RWE feasibility would look like at WhatsApp scale.</h3>
 
   <style>
     .cb-grid {
@@ -1225,38 +1228,38 @@
 </section>
 
 <section style="background: rgba(66,84,66,0.04);">
-  <h2>ANCHOR PARTNERSHIP STATUS</h2>
-  <h3>Where we are right now.</h3>
+  <h2>BUILD + DISCOVERY STATUS</h2>
+  <h3>What's shipped, what's in discovery.</h3>
 
   <div>
     <div class="anchor-row">
-      <div class="name">Lesotho MoH pilot</div>
-      <div>First ministry partnership. Workflow tool deployment, data licensing scope discussion underway.</div>
-      <div class="status in-progress">In progress</div>
+      <div class="name">Lesotho MoH discovery</div>
+      <div>Early conversations with Ministry of Health officials to understand workflow gaps. No agreement signed, no deployment.</div>
+      <div class="status in-progress">In discovery</div>
     </div>
     <div class="anchor-row">
-      <div class="name">First pharma RWE conversation</div>
-      <div>Initial discussion confirming structural RWE gap and willingness to pay for government-contracted data.</div>
-      <div class="status in-progress">In progress</div>
+      <div class="name">First pharma RWE conversations</div>
+      <div>Initial discussions aimed at confirming the structural RWE gap and the potential willingness to pay for ministry-aligned data.</div>
+      <div class="status in-progress">In discovery</div>
     </div>
     <div class="anchor-row">
       <div class="name">11-protocol corpus</div>
       <div>WHO/UNAIDS-aligned scaffold corpus across HIV (5 protocols), TB, MNCH, family planning, nutrition, STI, immunization.</div>
-      <div class="status live">Live</div>
+      <div class="status live">Built</div>
     </div>
     <div class="anchor-row">
       <div class="name">Bayesian projection engine</div>
       <div>Beta-Binomial posterior updates with published Lesotho priors (UNAIDS, WHO, UNICEF, UN Population Division). 95% CI on every indicator.</div>
-      <div class="status live">Live</div>
+      <div class="status live">Built</div>
     </div>
     <div class="anchor-row">
       <div class="name">Public API</div>
-      <div>JSON endpoints at /api/insights/* — currently rate-limited beta. Production API with auth and SLA on roadmap.</div>
-      <div class="status in-progress">Beta</div>
+      <div>JSON endpoints at /api/insights/* return demo data. Production API with auth, SLA, and real data is on the roadmap.</div>
+      <div class="status in-progress">Prototype</div>
     </div>
     <div class="anchor-row">
       <div class="name">Multi-country aggregation</div>
-      <div>Cross-country views activate as luma expands. Eswatini + Zimbabwe planned for Phase 02.</div>
+      <div>Cross-country views would activate as luma expands. Eswatini + Zimbabwe are the planned Phase 02 targets.</div>
       <div class="status planned">Planned</div>
     </div>
     <div class="anchor-row">
@@ -1268,10 +1271,10 @@
 </section>
 
 <div class="cta-bar">
-  <h3>BETA ACCESS IS BY INTRODUCTION ONLY.</h3>
-  <p>If you're a pharma RWE team, CRO, or biostats firm interested in early access during the Lesotho pilot phase, we'd love to talk. The first three commercial customers shape what gets built next.</p>
-  <a href="mailto:sebastian.r.buck@gmail.com?subject=luma%20RWE%20%E2%80%94%20BETA%20access%20inquiry" class="btn">SCHEDULE A DEMO</a>
-  <a href="/insights/pharma" class="btn outline">VIEW LIVE DATA →</a>
+  <h3>EARLY CONVERSATIONS ONLY.</h3>
+  <p>If you're a pharma RWE team, CRO, or biostats firm interested in early conversations while we design the Lesotho program, we'd love to talk. The first three commercial conversations will shape what gets built next.</p>
+  <a href="mailto:sebastian.r.buck@gmail.com?subject=luma%20RWE%20%E2%80%94%20early%20conversation" class="btn">SCHEDULE A CONVERSATION</a>
+  <a href="/insights/pharma" class="btn outline">VIEW DEMO DATA →</a>
 </div>
 
 <footer>
@@ -1280,7 +1283,7 @@
   · <a href="/api/docs">API DOCS</a></span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=11"></script>
+<script src="/assets/luma-fx.js?v=18"></script>
 <script>
   // ----- Fire counter animations on the LIVE SNAPSHOT panel -----
   document.addEventListener("DOMContentLoaded", () => {

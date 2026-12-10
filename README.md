@@ -1,12 +1,11 @@
 # luma — prototype
 
-> **AI-native services company replacing the INGO operational layer for community health in sub-Saharan Africa.**
-> Governments contract the service. Pharma F100 buys the data. We do what
-> 1,500-person implementation organizations used to do — at 5–15% of the cost.
-> A YC application prototype. Decision support, not clinical advice.
+> **AI for community health in sub-Saharan Africa. Exploring how to take over the operational work foreign aid used to fund, so health ministries can run their own systems.**
+> The model: governments contract the service, pharma buys de-identified real-world evidence.
+> Decision support, not clinical advice.
 > Grounded in published Lesotho Ministry of Health protocols.
 
-This repo is a working v0. Boot it with mocked APIs in 60 seconds; boot it with real APIs (Twilio + Anthropic + OpenAI) in 30 minutes. Demo URL goes in the YC application "demo" field.
+This repo is a working v0. Boot it with mocked APIs in 60 seconds; boot it with real APIs (Twilio + Anthropic + OpenAI) in 30 minutes. luma is not deployed. Dashboards on the hosted site run on a simulated 26-week, 50-CHW dataset.
 
 ---
 
@@ -264,7 +263,7 @@ Can be left running indefinitely on <$200/year.
 - **Sesotho output.** v0 handles Sesotho voice **input** via Whisper (good); Sesotho text **output** is untested. Test with Claude in production and decide whether to add a translation layer or ship English-only.
 - **Multi-turn context.** Single-turn for v0. Add 5-turn rolling memory once usage warrants.
 - **Real ministry HMIS integration.** Currently SQLite-only. Swap for DHIS2 API once a ministry partnership formalizes.
-- **First real CHW user.** Even one CHW in Lesotho using it for a week is a stronger YC signal than any prototype demo.
+- **First real CHW user.** Even one CHW in Lesotho using it for a week would be a stronger signal than any prototype demo.
 - **Production WhatsApp Business API approval.** Sandbox is fine for demos but requires reviewers to "join" the keyword. Production approval lets users start a conversation by clicking `wa.me/<number>`.
 
 ---

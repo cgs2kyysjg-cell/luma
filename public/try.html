@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma — try the WhatsApp demo</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=11">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -462,7 +462,7 @@
 <body>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a>
+  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale">AT SCALE</a>
@@ -551,12 +551,12 @@
   <!-- Info panel takes full width below, no longer side-panel -->
   <div class="info-panel">
     <h2>WHAT YOU'RE LOOKING AT</h2>
-    <h3>This is the same backend that powers a real CHW's WhatsApp.</h3>
+    <h3>This is the same backend a community health worker would text on WhatsApp.</h3>
     <p>
-      Every message you send hits the same pipeline as a real worker texting from
+      Every message you send hits the pipeline a CHW would text from
       a clinic in Maseru: <strong>safety filter → RAG retrieval over ministry
       protocols → Claude → post-LLM safety check → ministry log</strong>. The only
-      thing missing is Twilio — you're going through HTTP, they go through WhatsApp
+      thing missing is Twilio: you're going through HTTP, they would go through WhatsApp
       Business API.
     </p>
     <p>
@@ -571,8 +571,8 @@
       <div class="info-row">
         <div class="label">CHANNEL</div>
         <div class="body">
-          WhatsApp Business API, routed through <strong>Twilio</strong>. In production
-          the number is registered to the partner ministry's account, not luma's.
+          Designed to route WhatsApp Business API messages through <strong>Twilio</strong>.
+          In production the number would be registered to the partner ministry's account, not luma's.
         </div>
       </div>
       <div class="info-row">
@@ -594,8 +594,8 @@
       <div class="info-row">
         <div class="label">VOICE</div>
         <div class="body">
-          Real CHWs send voice memos in Sesotho. <strong>OpenAI Whisper</strong>
-          transcribes; the rest of the pipeline is identical. (This demo is text-only.)
+          Designed for CHWs who prefer voice memos. <strong>OpenAI Whisper</strong>
+          would transcribe; the rest of the pipeline stays identical. (This demo is text-only.)
         </div>
       </div>
       <div class="info-row">
@@ -619,7 +619,7 @@
         <div class="label">RATE LIMIT</div>
         <div class="body">
           Demo capped at <strong>8 messages per minute per IP</strong> so the page
-          stays cheap to run. Real CHWs aren't rate-limited.
+          stays cheap to run. In a deployed CHW workflow, there would be no rate limit.
         </div>
       </div>
     </div>
@@ -645,7 +645,7 @@
   <span><a href="/api/docs">/API</a> · <a href="/health">/HEALTH</a></span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=11"></script>
+<script src="/assets/luma-fx.js?v=18"></script>
 <script>
   // Live clock in the WhatsApp status bar — updates every minute
   function updateClock() {

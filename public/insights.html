@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma — insights</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=10">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -597,7 +597,7 @@
 <body>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a>
+  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale">AT SCALE</a>
@@ -607,6 +607,10 @@
   <a href="/log" class="right-link">AUDIT LOG</a>
   <a href="/api/docs" class="right-link">API DOCS</a>
   <a href="/methodology" class="right-link">METHODOLOGY →</a>
+</div>
+
+<div class="demo-banner">
+  <strong>DEMO DATA</strong> Dashboards on this page run on a synthetic dataset (50 simulated CHWs over 26 weeks) to show how luma would work once deployed. No ministry is live.
 </div>
 
 <!-- In-page sub-tab: switch between Ministry and Public Health views -->
@@ -654,7 +658,7 @@
   <div class="header-content">
     <div class="top-bar">
       <span id="view-tag">LUMA · INSIGHTS</span>
-      <span class="luma-live"><span class="age">synced 0s ago</span></span>
+      <span class="luma-live"><span class="age">demo data</span></span>
     </div>
     <h1 id="page-title">LOADING…</h1>
     <p class="lede" id="page-lede"></p>
@@ -671,7 +675,7 @@
   <span><a id="api-link" href="#">/API</a> · <a href="/health">/HEALTH</a></span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=10"></script>
+<script src="/assets/luma-fx.js?v=18"></script>
 <script>
   // Determine view from URL path: /insights/pharma → pharma
   const pathParts = window.location.pathname.split("/").filter(Boolean);
@@ -912,8 +916,8 @@
   function renderCommonHeader(data, view) {
     const titles = {
       pharma: {
-        title: "PHARMA RWE — LIVE DATA.",
-        lede: "Disease burden, treatment cascade gaps, and population sizing for pharma RWE consumers. Each indicator combines a published prior with primary CHW data via Beta-Binomial Bayesian update. Posteriors update in real time as new interactions arrive. (See /pharma for the product overview.)",
+        title: "PHARMA RWE — DEMO DATA.",
+        lede: "Disease burden, treatment cascade gaps, and population sizing for pharma RWE consumers. Each indicator combines a published prior with simulated CHW data via Beta-Binomial Bayesian update. Once deployed, posteriors would update in near-real time as new interactions arrive. (See /pharma for the product overview.)",
       },
       "public-health": {
         title: "PUBLIC HEALTH.",

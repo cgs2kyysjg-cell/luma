@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma — workflow infrastructure for the off-ramp from foreign aid</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=11">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -821,7 +821,7 @@
 <body>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a>
+  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale">AT SCALE</a>
@@ -833,21 +833,24 @@
   <a href="/methodology" class="right-link">METHODOLOGY →</a>
 </div>
 
+<div class="demo-banner">
+  <strong>DEMO DATA</strong> These dashboards run on a synthetic dataset (50 simulated community health workers over 26 weeks) to show how luma would work. luma is not yet deployed. Try the prototype on <a href="/try">/try</a>.
+</div>
 
 <div class="hero">
 
   <div class="left">
     <div class="hero-map-bg" id="hero-map-bg" aria-hidden="true"></div>
 
-    <div class="top">LESOTHO · ACTIVE PILOT</div>
+    <div class="top">LESOTHO · PROTOTYPE</div>
     <div>
       <div class="word">LUMA</div>
       <div class="live-counter-row">
-        <span class="lc-stat"><span class="v big" id="lc-convos" data-count-target="14283" data-count-duration="2200">0</span> CONVERSATIONS · 30D</span>
-        <span class="lc-stat"><span class="v" id="lc-emerg" data-count-target="42">0</span> EMERGENCIES FLAGGED</span>
+        <span class="lc-stat"><span class="v big" id="lc-convos" data-count-target="14283" data-count-duration="2200">0</span> SIMULATED CONVERSATIONS · 26W DEMO</span>
+        <span class="lc-stat"><span class="v" id="lc-emerg" data-count-target="42">0</span> SIMULATED ESCALATIONS</span>
       </div>
-      <p class="hero-tagline" id="hero-tagline-1">An AI-native services company replacing the INGO operational layer for community health in sub-Saharan Africa.</p>
-      <p class="hero-tagline" id="hero-tagline-2" style="margin-top:10px;">Governments contract the service. Pharma F100 buys the data. We do what 1,500-person implementation organizations used to do — at 5–15% of the cost.</p>
+      <p class="hero-tagline" id="hero-tagline-1">AI for community health in sub-Saharan Africa. We're exploring how to take over the operational work foreign aid used to fund, so health ministries can run their own systems.</p>
+      <p class="hero-tagline" id="hero-tagline-2" style="margin-top:10px;">The model: governments contract the service, pharma buys de-identified real-world evidence. The aim: do what large implementing organizations used to do, at a fraction of the cost.</p>
     </div>
 
     <div class="hero-marquee" aria-hidden="true">
@@ -1174,7 +1177,7 @@
 
 <section style="background: rgba(66,84,66,0.05);">
   <h2>EXPLORE</h2>
-  <h3>Every surface is live.</h3>
+  <h3>Explore the prototype.</h3>
 
   <div class="explore-grid" id="explore-grid">
 
@@ -1183,7 +1186,7 @@
         <div class="ex-pitch">
           <span class="pitch-tag">RWE PITCH <span class="b-pill">BETA</span></span>
           <p class="pitch-quote">Africa is a <span>$250B blind spot.</span> Government-contracted last-mile data is the way in.</p>
-          <span class="pitch-foot">10 districts · 3 protocol families · live</span>
+          <span class="pitch-foot">Demo data · 11 protocol areas</span>
         </div>
       </div>
       <div class="ex-meta">
@@ -1217,7 +1220,7 @@
       <div class="ex-meta">
         <div class="ex-title">Ministry operational view</div>
         <div class="ex-sub">CHW network activity, severity flags, district coverage — the dashboard ministries run after the INGO partner is gone.</div>
-        <div class="ex-stat">10 districts · live network</div>
+        <div class="ex-stat">Demo data · 10 districts</div>
         <div class="ex-arrow">→</div>
       </div>
     </a>
@@ -1338,7 +1341,7 @@
   <span>© 2026 LUMA HEALTH</span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=11"></script>
+<script src="/assets/luma-fx.js?v=18"></script>
 <script>
   // ----- Live demo conversation loop -----
   // Loops two scenarios: a grounded answer (HIV question) + a refusal (dose request).

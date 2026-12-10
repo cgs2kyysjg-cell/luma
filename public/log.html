@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma — audit log</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=10">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -190,7 +190,7 @@
 <body>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a>
+  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale">AT SCALE</a>
@@ -202,16 +202,20 @@
   <a href="/methodology" class="right-link">METHODOLOGY →</a>
 </div>
 
+<div class="demo-banner">
+  <strong>DEMO DATA</strong> Entries below are from demo conversations (seeded test cases + whatever visitors have sent through the <a href="/try">/try</a> page). No real community health worker has interacted with luma yet.
+</div>
+
 <header>
   <div class="top-bar">
-    <span>LUMA · SYSTEM AUDIT</span>
+    <span>LUMA · SYSTEM AUDIT (DEMO)</span>
     <span id="now"></span>
   </div>
   <h1>SYSTEM AUDIT TRAIL.</h1>
   <p class="lede">
-    Every interaction the agent has handled — input type, retrieved sources, safety outcome,
+    Every interaction the agent has handled through the demo: input type, retrieved sources, safety outcome,
     response latency. Phone numbers are anonymized to last-4-digit identifiers; transcripts
-    are sample/demo content unless stated otherwise. Auditability is a safety requirement,
+    are sample/demo content. Auditability is a safety requirement,
     not a feature: any reviewer can see exactly which queries the system grounded, which it
     refused, and why.
   </p>
@@ -311,7 +315,7 @@
   load();
   setInterval(load, 30000);
 </script>
-<script src="/assets/luma-fx.js?v=10"></script>
+<script src="/assets/luma-fx.js?v=18"></script>
 
 </body>
 </html>

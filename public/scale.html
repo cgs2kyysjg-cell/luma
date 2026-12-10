@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma — at scale</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=10">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -266,7 +266,7 @@
 <body>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a>
+  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale" class="active">AT SCALE</a>
@@ -278,15 +278,19 @@
   <a href="/methodology" class="right-link">METHODOLOGY</a>
 </div>
 
+<div class="demo-banner">
+  <strong>DEMO DATA</strong> This page simulates what luma's dashboards would look like after six months in a single country. Every chart runs on a synthetic dataset of 50 CHWs across 26 weeks. No ministry is currently deployed.
+</div>
+
 <header>
   <div class="top-bar">
-    <span>LUMA · OPERATIONAL · LIVE</span>
+    <span>LUMA · SIMULATED · 26 WEEKS</span>
     <span id="updated">—</span>
   </div>
-  <h1>26 WEEKS. 50 CHWs.<br/><span class="accent">5,000+ INTERACTIONS.</span></h1>
+  <h1>26 WEEKS. 50 CHWs.<br/><span class="accent">5,000+ SIMULATED INTERACTIONS.</span></h1>
   <p class="lede">
-    What luma's framework looks like once it's been running for six months — the operational layer ministries now run themselves, with no INGO partner in the middle.
-    Every chart reads from the same SQLite the WhatsApp pipeline writes to. No dashboard caches, no slide-deck mockups — query the database, render the answer.
+    What luma's framework would look like after six months in a single country: the operational layer a ministry runs itself, with no INGO partner in the middle.
+    Every chart reads from the same SQLite the WhatsApp pipeline writes to, here filled with a simulated 26-week dataset so you can see how the system behaves at scale.
   </p>
 </header>
 
@@ -306,7 +310,7 @@
     <div class="sub">Module 01 · Operational throughput</div>
     <h2>Weekly conversation volume</h2>
     <p class="desc">
-      Cumulative interactions per ISO week. The shape — gentle ramp from launch through week 26 — reflects the network's gradual onboarding curve, not a stable flat run rate.
+      Simulated cumulative interactions per ISO week. The simulated network ramps up gradually, the way real CHW networks typically do — not a stable flat run rate.
     </p>
     <div class="chart-area" id="chart-volume"></div>
   </section>
@@ -344,7 +348,7 @@
     <div class="sub">Module 04 · Workforce activity</div>
     <h2>Per-CHW, per-week conversation heatmap</h2>
     <p class="desc">
-      Top 50 CHWs across 26 weeks. Each cell = one week of activity for that worker. Darker = more conversations. Real CHW networks have this shape: a long tail of high-activity workers, dormant weeks, gradual onboarding.
+      Top 50 simulated CHWs across 26 weeks. Each cell = one simulated week of activity for that worker. Darker = more conversations. Real CHW networks typically have this shape: a long tail of high-activity workers, dormant weeks, gradual onboarding.
     </p>
     <div class="heat-wrap"><div id="heatmap"></div></div>
     <div class="heat-legend">
@@ -422,7 +426,7 @@
   <span><a href="/methodology">METHODOLOGY</a> · <a href="/api/scale/summary">/api/scale/summary</a></span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=10"></script>
+<script src="/assets/luma-fx.js?v=18"></script>
 <script>
   // ---------------------------------------------------------------------------
   // Helpers

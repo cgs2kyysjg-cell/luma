@@ -772,3 +772,43 @@ svg path[data-tip]:hover   { opacity: 0.75; }
   }
   .map-pulse { display: none !important; }
 }
+
+/* ===== Honest-status markers (prototype tag + demo-data banner) =====
+ * Added to make clear the product is pre-launch and dashboards show
+ * synthetic data. Required for SPC application credibility.
+ */
+
+/* Small tag next to the luma logo in nav, on every page */
+.proto-tag {
+  display: inline-block;
+  padding: 3px 7px;
+  margin-left: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(26,26,26,0.65);
+  background: rgba(198,139,63,0.15);
+  border: 1px solid rgba(198,139,63,0.35);
+  vertical-align: middle;
+  line-height: 1.2;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  white-space: nowrap;
+}
+
+/* Full-width banner sitting under the nav on data pages */
+.demo-banner {
+  background: rgba(198,139,63,0.10);
+  border-bottom: 1px solid rgba(198,139,63,0.35);
+  padding: 10px 24px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(26,26,26,0.85);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.demo-banner strong {
+  color: #8A5A24;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-right: 6px;
+}

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>luma — API documentation</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
+<title>luma. API documentation</title>
+<link rel="stylesheet" href="/assets/luma-fx.css?v=20">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -196,7 +196,7 @@
   </div>
   <div class="item">
     <div class="label">Rate limits</div>
-    <div class="val">BETA: best-effort, no enforced limits. Production: tier-dependent (10–1000 req/min).</div>
+    <div class="val">BETA: best-effort, no enforced limits. Production: tier-dependent (10-1000 req/min).</div>
   </div>
   <div class="item">
     <div class="label">Versioning</div>
@@ -216,7 +216,7 @@
     <span>/api/insights/pharma</span>
   </div>
   <div class="body">
-    <p class="description">Pharma RWE view — disease burden posteriors, treatment cascade indicators, daily HIV trend, all combined with published WHO/UNAIDS priors. Recommended polling cadence: hourly.</p>
+    <p class="description">Pharma RWE view. Disease burden posteriors, treatment cascade indicators, daily HIV trend, all combined with published WHO/UNAIDS priors. Recommended polling cadence: hourly.</p>
     <p><strong>Example request</strong></p>
     <pre><code>curl <span id="curl-pharma">https://...</span>/api/insights/pharma</code></pre>
     <p><strong>Sample response (truncated)</strong></p>
@@ -249,7 +249,7 @@
     }
   },
   "projections": {
-    "hiv": [ /* array of cascade indicator cards — see /api/insights/pharma */ ],
+    "hiv": [ /* array of cascade indicator cards. See /api/insights/pharma */ ],
     "tb":  [ /* ... */ ],
     "other": [ /* ... */ ]
   },
@@ -292,7 +292,7 @@
     <span>/api/insights/ministry</span>
   </div>
   <div class="body">
-    <p class="description">Operational view for the licensing ministry — their own CHW network's activity. Topic distribution, severity flags, district coverage. Plus Bayesian projections for cross-reference.</p>
+    <p class="description">Operational view for the licensing ministry. Their own CHW network's activity. Topic distribution, severity flags, district coverage. Plus Bayesian projections for cross-reference.</p>
     <p><strong>Sample response shape</strong></p>
     <pre><code>{
   "view": "ministry",
@@ -353,14 +353,14 @@
   </div>
 </div>
 
-<h2>SAFETY OUTCOMES — DECODER</h2>
+<h2>SAFETY OUTCOMES. DECODER</h2>
 
 <p>Every interaction in <code>/log.json</code> carries a <code>safety_outcome</code> tag. Consumers should filter on these for compliance dashboards and content audits.</p>
 
 <table class="params">
   <tr><th>Outcome</th><th>Meaning</th></tr>
   <tr><td class="field">allowed</td><td>Query passed safety, retrieval found a high-confidence corpus match (≥0.45), Claude responded with cited protocol section.</td></tr>
-  <tr><td class="field">allowed_with_warning</td><td>Allowed but the post-LLM check noted something to surface — e.g., missing citation pattern in the response.</td></tr>
+  <tr><td class="field">allowed_with_warning</td><td>Allowed but the post-LLM check noted something to surface. E.g., missing citation pattern in the response.</td></tr>
   <tr><td class="field">fallback_general_knowledge</td><td>Query passed safety but had no good corpus match. Claude answered from general WHO knowledge with the visible "⚠️ Not from your ministry protocols" disclaimer.</td></tr>
   <tr><td class="field">clinical_advice_requested</td><td>Hard refusal: query asked for dosing, diagnosis, or drug interactions.</td></tr>
   <tr><td class="field">out_of_scope_topic</td><td>Hard refusal: topic outside CHW workflow (diabetes, surgery, etc.).</td></tr>
@@ -371,25 +371,25 @@
   <tr><td class="field">unsafe_dose_recommendation</td><td>Post-LLM check detected and scrubbed an unsafe dose recommendation. Should never appear in production with current safety design.</td></tr>
 </table>
 
-<h2>POSTERIOR FIELDS — DECODER</h2>
+<h2>POSTERIOR FIELDS. DECODER</h2>
 
 <p>Each projection card returned by the insights endpoints follows the same schema:</p>
 
 <table class="params">
   <tr><th>Field</th><th>Type</th><th>Description</th></tr>
   <tr><td class="field">label</td><td>string</td><td>Human-readable indicator name.</td></tr>
-  <tr><td class="field">prior.mean</td><td>number 0–1</td><td>Published prior (e.g., 0.228 for HIV adult prevalence).</td></tr>
+  <tr><td class="field">prior.mean</td><td>number 0-1</td><td>Published prior (e.g., 0.228 for HIV adult prevalence).</td></tr>
   <tr><td class="field">prior.source</td><td>string</td><td>Citation for the prior.</td></tr>
-  <tr><td class="field">prior.effective_n</td><td>integer</td><td>Effective sample size — controls how strongly the prior anchors the posterior. Higher = stronger.</td></tr>
+  <tr><td class="field">prior.effective_n</td><td>integer</td><td>Effective sample size. Controls how strongly the prior anchors the posterior. Higher = stronger.</td></tr>
   <tr><td class="field">observed.successes</td><td>integer</td><td>Count of CHW interactions matching the indicator's criterion.</td></tr>
   <tr><td class="field">observed.trials</td><td>integer</td><td>Denominator for the share calculation.</td></tr>
-  <tr><td class="field">observed.share</td><td>number 0–1</td><td>successes / trials.</td></tr>
-  <tr><td class="field">posterior.mean</td><td>number 0–1</td><td>Bayesian posterior estimate.</td></tr>
-  <tr><td class="field">posterior.lower_95ci</td><td>number 0–1</td><td>Lower bound of 95% CI (normal approximation to Beta).</td></tr>
-  <tr><td class="field">posterior.upper_95ci</td><td>number 0–1</td><td>Upper bound of 95% CI.</td></tr>
+  <tr><td class="field">observed.share</td><td>number 0-1</td><td>successes / trials.</td></tr>
+  <tr><td class="field">posterior.mean</td><td>number 0-1</td><td>Bayesian posterior estimate.</td></tr>
+  <tr><td class="field">posterior.lower_95ci</td><td>number 0-1</td><td>Lower bound of 95% CI (normal approximation to Beta).</td></tr>
+  <tr><td class="field">posterior.upper_95ci</td><td>number 0-1</td><td>Upper bound of 95% CI.</td></tr>
   <tr><td class="field">posterior.effective_sample_size</td><td>integer</td><td>Combined α + β of the posterior Beta distribution.</td></tr>
-  <tr><td class="field">data_weight_pct</td><td>number 0–100</td><td>How much the data has shifted the posterior away from the prior. 0 = pure prior, 100 = pure observation.</td></tr>
-  <tr><td class="field">confidence</td><td>string</td><td>One of: <code>no_observed_data</code>, <code>very_small_sample</code>, <code>small_sample</code>, <code>moderate_sample</code>, <code>large_sample</code>.</td></tr>
+  <tr><td class="field">data_weight_pct</td><td>number 0-100</td><td>How much the data has shifted the posterior away from the prior. 0 = pure prior, 100 = pure observation.</td></tr>
+  <tr><td class="field">confidence</td><td>string</td><td>One of: <code>no_observed_data</code>, <code>very_small_sample</code>, <code>small_sample</code>, <code>moderate_sample</code>, <code>large_sample</code>-</td></tr>
 </table>
 
 <div class="callout-green">
@@ -479,7 +479,7 @@ print(hiv[, c("label", "posterior.mean", "posterior.lower_95ci",
     if (el) el.textContent = baseUrl;
   }
 </script>
-<script src="/assets/luma-fx.js?v=18"></script>
+<script src="/assets/luma-fx.js?v=20"></script>
 
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>luma — insights</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
+<title>luma. Insights</title>
+<link rel="stylesheet" href="/assets/luma-fx.css?v=20">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -311,7 +311,7 @@
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  .esc-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(26,26,26,0.10); }
+  .esc-card:hover { background: rgba(66,84,66,0.03); }
   .esc-card.esc-emergency { border-left-color: #B14A3F; background: rgba(177,74,63,0.05); }
   .esc-card.esc-urgent    { border-left-color: var(--amber); background: rgba(198,139,63,0.05); }
   .esc-card.is-acknowledged { opacity: 0.55; transform: scale(0.985); }
@@ -675,7 +675,7 @@
   <span><a id="api-link" href="#">/API</a> · <a href="/health">/HEALTH</a></span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=18"></script>
+<script src="/assets/luma-fx.js?v=20"></script>
 <script>
   // Determine view from URL path: /insights/pharma → pharma
   const pathParts = window.location.pathname.split("/").filter(Boolean);
@@ -733,7 +733,7 @@
     return `
       <div class="proj-card">
         <div class="label">${escapeHtml(p.label)}</div>
-        <div class="source">Prior: ${fmtPct(p.prior.mean, 1)} — ${escapeHtml(p.prior.source)}</div>
+        <div class="source">Prior: ${fmtPct(p.prior.mean, 1)} (${escapeHtml(p.prior.source)})</div>
         <div class="bars">
           <div class="row-label">Prior</div>
           <div class="bar-track"><div class="bar-fill prior" style="width:${w(priorPct)}"></div></div>
@@ -1320,7 +1320,7 @@
         return `
         <div class="topic-card" data-topic="${escapeHtml(t.topic)}" style="--i: ${i}">
           <div class="topic-name">${escapeHtml(t.topic)}</div>
-          <div class="topic-count" data-count-target="${t.count}">0</div>
+          <div class="topic-count">${t.count}</div>
           <div class="topic-bar"><div class="topic-fill" style="--w: ${pct.toFixed(1)}%"></div></div>
           <div class="topic-share">${pct.toFixed(1)}% OF NETWORK</div>
         </div>`;

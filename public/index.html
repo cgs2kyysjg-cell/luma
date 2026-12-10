@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>luma — workflow infrastructure for the off-ramp from foreign aid</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
+<title>luma. Workflow infrastructure for the off-ramp from foreign aid</title>
+<link rel="stylesheet" href="/assets/luma-fx.css?v=20">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -291,13 +291,10 @@
     z-index: 4;
   }
   .explore-tile:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 22px 44px rgba(26,26,26,0.14);
     border-color: var(--accent);
     background: rgba(255,255,255,0.85);
   }
   .explore-tile:hover::before { width: 100%; }
-  .explore-tile:active { transform: translateY(-1px); transition-duration: 0.08s; }
 
   .ex-preview {
     position: relative;
@@ -660,44 +657,10 @@
 
   /* (Pulse dots on the ghosted map — removed in Apr 26 cleanup) */
 
-  /* LUMA wordmark — dramatic entrance + slow gleam */
+  /* LUMA wordmark */
   .word {
     position: relative;
-    color: rgba(255,255,255,0.97);
-    background: linear-gradient(110deg,
-      rgba(255,255,255,0.95) 0%,
-      rgba(255,255,255,1) 35%,
-      rgba(220, 240, 200, 1) 50%,
-      rgba(255,255,255,1) 65%,
-      rgba(255,255,255,0.95) 100%);
-    background-size: 220% 100%;
-    background-position: 200% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-    animation:
-      wordEntrance 1.4s cubic-bezier(0.22,1,0.36,1) both,
-      wordGleam 7s ease-in-out 1.6s infinite;
-  }
-  @keyframes wordEntrance {
-    0%   { opacity: 0; transform: scale(0.86) translateY(28px); letter-spacing: -0.07em; filter: blur(6px); }
-    60%  { opacity: 1; filter: blur(0); }
-    100% { opacity: 1; transform: scale(1) translateY(0); letter-spacing: -0.04em; filter: blur(0); }
-  }
-  @keyframes wordGleam {
-    0%, 100% { background-position: 200% 0; }
-    50%      { background-position: -100% 0; }
-  }
-
-  /* Eyebrow above wordmark */
-  .top {
-    opacity: 0;
-    animation: eyebrowIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.3s both;
-  }
-  @keyframes eyebrowIn {
-    0%   { opacity: 0; transform: translateY(-6px); letter-spacing: 0.05em; }
-    100% { opacity: 1; transform: translateY(0); letter-spacing: 0.18em; }
+    color: var(--paper, #EAE7DD);
   }
 
   /* Tagline word-by-word stagger */
@@ -707,16 +670,6 @@
     color: rgba(255,255,255,0.88);
     max-width: 38ch; line-height: 1.5;
   }
-  .hero-tagline .w {
-    display: inline-block;
-    opacity: 0; transform: translateY(8px);
-    animation: tagWord 0.6s cubic-bezier(0.22,1,0.36,1) both;
-  }
-  @keyframes tagWord {
-    0%   { opacity: 0; transform: translateY(10px); filter: blur(2px); }
-    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
-  }
-
   /* Live counter chip near top of left panel */
   .live-counter-row {
     display: flex; gap: 18px; align-items: center;
@@ -724,8 +677,6 @@
     color: rgba(255,255,255,0.7);
     font-variant-numeric: tabular-nums;
     margin-top: 10px;
-    opacity: 0;
-    animation: eyebrowIn 0.6s cubic-bezier(0.22,1,0.36,1) 0.55s both;
   }
   .live-counter-row .lc-stat {
     display: inline-flex; align-items: center; gap: 7px;
@@ -748,8 +699,6 @@
     color: rgba(255,255,255,0.6);
     mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
-    opacity: 0;
-    animation: eyebrowIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.9s both;
   }
   .hero-marquee .track {
     display: inline-flex; gap: 38px;
@@ -790,26 +739,14 @@
     left: 50%; top: 50%;
     transform: translate(-50%, -50%);
     background: radial-gradient(closest-side,
-      rgba(74,142,63,0.35), rgba(74,142,63,0) 70%);
+      rgba(74,142,63,0.25), rgba(74,142,63,0) 70%);
     filter: blur(40px);
     z-index: -1;
-    animation: phoneGlowBreath 5.5s ease-in-out infinite;
+    opacity: 0.6;
     pointer-events: none;
   }
-  @keyframes phoneGlowBreath {
-    0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(1); }
-    50%      { opacity: 0.78; transform: translate(-50%, -50%) scale(1.08); }
-  }
   .phone {
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    transform-style: preserve-3d;
-    will-change: transform;
-    opacity: 0;
-    animation: phoneEntrance 1s cubic-bezier(0.22,1,0.36,1) 0.5s both;
-  }
-  @keyframes phoneEntrance {
-    0%   { opacity: 0; transform: translateY(40px) rotateY(-12deg) scale(0.94); }
-    100% { opacity: 1; transform: translateY(0) rotateY(0deg) scale(1); }
+    position: relative;
   }
 
   /* Mobile shrinks */
@@ -846,11 +783,11 @@
     <div>
       <div class="word">LUMA</div>
       <div class="live-counter-row">
-        <span class="lc-stat"><span class="v big" id="lc-convos" data-count-target="14283" data-count-duration="2200">0</span> SIMULATED CONVERSATIONS · 26W DEMO</span>
-        <span class="lc-stat"><span class="v" id="lc-emerg" data-count-target="42">0</span> SIMULATED ESCALATIONS</span>
+        <span class="lc-stat"><span class="v big" id="lc-convos">14283</span> SIMULATED CONVERSATIONS · 26W DEMO</span>
+        <span class="lc-stat"><span class="v" id="lc-emerg">42</span> SIMULATED ESCALATIONS</span>
       </div>
       <p class="hero-tagline" id="hero-tagline-1">AI for community health in sub-Saharan Africa. We're exploring how to take over the operational work foreign aid used to fund, so health ministries can run their own systems.</p>
-      <p class="hero-tagline" id="hero-tagline-2" style="margin-top:10px;">The model: governments contract the service, pharma buys de-identified real-world evidence. The aim: do what large implementing organizations used to do, at a fraction of the cost.</p>
+      <p class="hero-tagline" id="hero-tagline-2" style="margin-top:10px;">The business model we're exploring has governments contracting the service while pharma buys de-identified real-world evidence from the same data. The aim is to do what large implementing organizations used to do, at a fraction of the cost.</p>
     </div>
 
     <div class="hero-marquee" aria-hidden="true">
@@ -864,7 +801,7 @@
       <div class="phone" id="phone-tilt">
         <div class="header">
           luma · MoH Lesotho
-          <div class="sub">● online — replies in Sesotho, English</div>
+          <div class="sub">● online. Replies in Sesotho, English</div>
         </div>
         <div class="body" id="demo-body">
           <!-- messages injected by JS -->
@@ -886,7 +823,7 @@
       <span class="why-dot"></span> WHY NOW · 2025
     </div>
     <h2>The cuts were abrupt. The off-ramp was overdue.</h2>
-    <h3>International aid was always supposed to make itself unnecessary. In 2025, US foreign assistance tried to force the issue — leaving ministries with <span class="hl-paper">less budget</span> and <span class="hl-paper">no implementation partner</span>. Both gaps are real.</h3>
+    <h3>International aid was always supposed to make itself unnecessary. In 2025, US foreign assistance tried to force the issue. Leaving ministries with <span class="hl-paper">less budget</span> and <span class="hl-paper">no implementation partner</span>. Both gaps are real.</h3>
   </div>
 </section>
 
@@ -895,34 +832,34 @@
   <div class="why-bar" aria-hidden="false">
     <div class="why-seg why-seg-restored"
          style="flex: 50;"
-         data-tip-title="50% — Restored, direct-to-government"
+         data-tip-title="50%. Restored, direct-to-government"
          data-tip="Status::ministries actively spending it||Channel::direct disbursement, no INGO intermediary||Policy::'America First Global Health Strategy'||Constraint::less money than pre-cut · same expectations">
       <div class="why-seg-pct">50%</div>
       <div class="why-seg-l">RESTORED</div>
-      <div class="why-seg-s">ministries spending direct — at reduced budgets</div>
+      <div class="why-seg-s">ministries spending direct. At reduced budgets</div>
       <div class="why-seg-hover">Hover for detail →</div>
     </div>
     <div class="why-seg why-seg-defunded"
          style="flex: 20;"
-         data-tip-title="20% — Defunded, pure shortfall"
+         data-tip-title="20%. Defunded, pure shortfall"
          data-tip="Status::just gone||SSA shortfall::$12.7B (2024 baseline)||Programs cancelled::~83% of USAID portfolio Q1 2025||Restoration::partial via UN + Congress 2026, not pre-cut levels">
       <div class="why-seg-pct">20%</div>
       <div class="why-seg-l">DEFUNDED</div>
-      <div class="why-seg-s">pure shortfall — services economize or contract</div>
+      <div class="why-seg-s">pure shortfall. Services economize or contract</div>
       <div class="why-seg-hover">Hover for detail →</div>
     </div>
     <div class="why-seg why-seg-ingo"
          style="flex: 30;"
-         data-tip-title="30% — INGO operational layer, dismantled"
+         data-tip-title="30%. INGO operational layer, dismantled"
          data-tip="What INGOs delivered::training, supervision, M&E, TA, supply chain||Jhpiego::1,975 staff cut · 44 countries||FHI 360::483 US + 700+ international staff cut||Function gap::operational capacity gone, not redirected">
       <div class="why-seg-pct">30%</div>
       <div class="why-seg-l">INGO LAYER · GONE</div>
-      <div class="why-seg-s">the trainers, supervisors, M&amp;E officers — operational capacity gone</div>
+      <div class="why-seg-s">the trainers, supervisors, M&amp;E officers. Operational capacity gone</div>
       <div class="why-seg-hover">Hover for detail →</div>
     </div>
   </div>
   <div class="why-bar-foot">
-    <span><strong>— Pre-2025 US bilateral health aid in SSA, by what's left of it —</strong></span>
+    <span><strong>. Pre-2025 US bilateral health aid in SSA, by what's left of it .</strong></span>
     <span class="why-bar-total">100% baseline · USAID + PEPFAR · 2024</span>
   </div>
 </div>
@@ -932,7 +869,7 @@
     <div class="why-col">
       <div class="why-col-tag">The immediate gap</div>
       <p class="why-paragraph">
-        Ministries are operating. The 50% that's flowing direct gets spent — on the same patients, by the same nurses,
+        Ministries are operating. The 50% that's flowing direct gets spent. On the same patients, by the same nurses,
         in the same districts. They're just stretched in two directions at once: <strong>20% less budget</strong>, and
         no INGO partner left to run the trainings, supervisory visits, M&amp;E systems, or last-mile supply chain that
         the previous <strong>30%</strong> used to deliver.
@@ -943,7 +880,7 @@
       <p class="why-paragraph">
         International aid has been ducking one question for forty years: the <strong>goal of foreign assistance
         is supposed to be the recipient's eventual independence from it</strong>. In practice, off-ramp planning has been
-        politically uncomfortable and structurally absent. The 2025 cuts forced the conversation — abruptly, without warning,
+        politically uncomfortable and structurally absent. The 2025 cuts forced the conversation. Abruptly, without warning,
         with real human cost in the transition. <strong>luma sits on the off-ramp side of that argument</strong>: software
         that helps ministries do more with what they have, that scales without a foreign implementing partner, that
         contributes to the independence aid was always meant to enable.
@@ -1155,25 +1092,37 @@
 
 <section>
   <h2>WHAT IS LUMA</h2>
-  <h3>One platform. Three layers. One destination — ministry independence.</h3>
-  <div class="three-up">
-    <div class="item">
-      <div class="name">LAYER 01 — THE WORKER</div>
-      <p>WhatsApp workflow companion in the worker's own language. Surfaces the right protocol, the right contact for escalation, real-time decision support. The thing INGO supervisors used to do, delivered by software that scales.</p>
-    </div>
-    <div class="item">
-      <div class="name">LAYER 02 — THE GOVERNMENT</div>
-      <p>Operational dashboard of CHW network activity, severity flags, district coverage gaps, defaulter tracing. Multi-year MoH master service agreement. Sovereign data residency. No INGO middleman, no donor cycle dependency.</p>
-    </div>
-    <div class="item">
-      <div class="name">LAYER 03 — THE COMMERCIAL WEDGE</div>
-      <p>The same operational data feeds an API for pharma real-world-evidence buyers. The revenue from that layer subsidises the ministry layer — which means luma is affordable to ministries without donor backing.</p>
+  <div class="wil">
+    <p class="wil-lead">
+      luma is an attempt to rebuild the operational layer that foreign aid used to pay for in community health programs, but owned by the ministries that actually run those programs. We're exploring whether AI can take over enough of the work (protocol decision support, supervision, reporting, supply-chain signals) to make running a CHW network affordable without donor backing.
+    </p>
+    <div class="wil-aside">
+      <p>The worker opens WhatsApp when she's stuck on a case. The ministry opens a dashboard to see where her district needs attention. The same operational data, de-identified, becomes real-world evidence a Fortune 100 pharma team would pay for. Pharma revenue subsidises the ministry tier so it stays affordable without an aid cycle in the middle.</p>
+      <p class="wil-note">The endgame is what foreign aid has always said it was trying to achieve: a country running its own primary care without a donor cycle in the middle.</p>
     </div>
   </div>
-  <p style="font-size: 13.5px; color: rgba(26,26,26,0.7); max-width: 80ch; margin-top: 22px; line-height: 1.6;">
-    The endgame is the same as the long-stated goal of foreign aid itself: a country running its own primary care, on its own schedule, with its own data, without a donor cycle in the middle. luma is the operating system for that destination.
-  </p>
 </section>
+
+<style>
+  .wil {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px; align-items: start; margin-top: 18px;
+  }
+  @media (max-width: 900px) { .wil { grid-template-columns: 1fr; gap: 24px; } }
+  .wil-lead {
+    font-size: 17px; line-height: 1.55; color: var(--ink, #1A1A1A); max-width: 46ch;
+  }
+  .wil-aside {
+    border-left: 2px solid rgba(66,84,66,0.35);
+    padding-left: 22px; font-size: 14px; line-height: 1.6;
+    color: rgba(26,26,26,0.78);
+  }
+  .wil-aside p { margin: 0 0 12px; }
+  .wil-aside .wil-note {
+    font-style: italic; color: rgba(66,84,66,0.9);
+    border-top: 1px dotted rgba(26,26,26,0.15); padding-top: 12px; margin-top: 4px;
+  }
+</style>
 
 <section style="background: rgba(66,84,66,0.05);">
   <h2>EXPLORE</h2>
@@ -1219,7 +1168,7 @@
       </div>
       <div class="ex-meta">
         <div class="ex-title">Ministry operational view</div>
-        <div class="ex-sub">CHW network activity, severity flags, district coverage — the dashboard ministries run after the INGO partner is gone.</div>
+        <div class="ex-sub">CHW network activity, severity flags, district coverage. The dashboard ministries run after the INGO partner is gone.</div>
         <div class="ex-stat">Demo data · 10 districts</div>
         <div class="ex-arrow">→</div>
       </div>
@@ -1228,7 +1177,7 @@
     <a href="/insights/pharma" class="explore-tile">
       <div class="ex-preview">
         <div class="ex-spark">
-          <div class="num"><span data-count-target="21" data-count-decimals="0">0</span><span class="pct">.4%</span></div>
+          <div class="num"><span>21</span><span class="pct">.4%</span></div>
           <div class="label">HIV PREVALENCE · POSTERIOR</div>
           <svg viewBox="0 0 200 50" preserveAspectRatio="none">
             <path d="M 0 38 L 25 32 L 50 36 L 75 24 L 100 28 L 125 18 L 150 22 L 175 12 L 200 14"/>
@@ -1248,7 +1197,7 @@
         <div class="ex-ticker">
           <div class="row">
             <span class="t">14:42</span>
-            <span class="q">Patient missed ART refill — what's the protocol?</span>
+            <span class="q">Patient missed ART refill. What's the protocol?</span>
             <span class="pill">allowed</span>
           </div>
           <div class="row">
@@ -1263,7 +1212,7 @@
           </div>
           <div class="row">
             <span class="t">14:36</span>
-            <span class="q">TB contact tracing — exposed family, what next?</span>
+            <span class="q">TB contact tracing. Exposed family, what next?</span>
             <span class="pill">allowed</span>
           </div>
         </div>
@@ -1308,7 +1257,7 @@
       </div>
       <div class="ex-meta">
         <div class="ex-title">API documentation</div>
-        <div class="ex-sub">JSON endpoints for every dashboard. Versioned. Authenticated. Rate-limited.</div>
+        <div class="ex-sub">Versioned, authenticated JSON endpoints behind every dashboard.</div>
         <div class="ex-arrow">→</div>
       </div>
     </a>
@@ -1322,7 +1271,7 @@
           </div>
           <div>
             <div class="uptime">UPTIME · <span id="ex-uptime">99.97%</span></div>
-            <div style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(26,26,26,0.55); margin-top: 4px; font-variant-numeric: tabular-nums;">RESPONSE · <span id="ex-rt" data-count-target="42">0</span>ms</div>
+            <div style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(26,26,26,0.55); margin-top: 4px; font-variant-numeric: tabular-nums;">RESPONSE · <span id="ex-rt">42</span>ms</div>
           </div>
         </div>
       </div>
@@ -1341,7 +1290,7 @@
   <span>© 2026 LUMA HEALTH</span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=18"></script>
+<script src="/assets/luma-fx.js?v=20"></script>
 <script>
   // ----- Live demo conversation loop -----
   // Loops two scenarios: a grounded answer (HIV question) + a refusal (dose request).
@@ -1481,8 +1430,7 @@
       `<span class="w" style="animation-delay:${(baseDelay + i * 0.045).toFixed(3)}s">${w}</span>`
     ).join(" ");
   }
-  staggerWords(document.getElementById("hero-tagline-1"), 0.7);
-  staggerWords(document.getElementById("hero-tagline-2"), 1.0);
+  // (Tagline word-by-word stagger removed — AI tell.)
 
   // ----- Hero status counters fire on load -----
   document.addEventListener("DOMContentLoaded", () => {
@@ -1546,29 +1494,7 @@
   }
   renderMarquee();
 
-  // ----- Phone tilt to mouse (isolated to .phone, not all cards) -----
-  const phoneStage = document.getElementById("phone-stage");
-  const phoneEl = document.getElementById("phone-tilt");
-  if (phoneStage && phoneEl && window.matchMedia && window.matchMedia("(hover: hover)").matches) {
-    let rect = null;
-    const onEnter = () => { rect = phoneStage.getBoundingClientRect(); };
-    const onMove = (e) => {
-      if (!rect) rect = phoneStage.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width;
-      const py = (e.clientY - rect.top) / rect.height;
-      const rx = (0.5 - py) * 8;   // ±4 deg up/down
-      const ry = (px - 0.5) * 10;  // ±5 deg left/right
-      phoneEl.style.transform =
-        `perspective(1400px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(8px)`;
-    };
-    const onLeave = () => {
-      phoneEl.style.transform = "";
-      rect = null;
-    };
-    phoneStage.addEventListener("mouseenter", onEnter);
-    phoneStage.addEventListener("mousemove", onMove);
-    phoneStage.addEventListener("mouseleave", onLeave);
-  }
+  // (Phone mouse-tilt removed — hover-tilt on cards is a classic AI/vibe-coded tell.)
 </script>
 
 </body>

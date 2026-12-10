@@ -50,30 +50,12 @@
   }
 
   // -----------------------------------------------------------
-  // Section fade-in on scroll
+  // Section fade-in on scroll — removed.
+  // Fade-up-on-scroll on every section is the classic 2026 AI/vibe-coded tell.
+  // Sections render immediately, like a human-built page.
   // -----------------------------------------------------------
   function initFadeIn() {
-    const candidates = document.querySelectorAll("section, .section, .endpoint, .anchor-row");
-    candidates.forEach((el, i) => {
-      el.classList.add("fx-fade-in");
-      el.style.transitionDelay = Math.min(i * 30, 240) + "ms";
-    });
-    if (!("IntersectionObserver" in window)) {
-      candidates.forEach((el) => el.classList.add("fx-visible"));
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add("fx-visible");
-            observer.unobserve(e.target);
-          }
-        }
-      },
-      { rootMargin: "-40px 0px", threshold: 0.05 },
-    );
-    candidates.forEach((el) => observer.observe(el));
+    // no-op by design
   }
 
   // -----------------------------------------------------------
@@ -128,6 +110,10 @@
   let lastSyncTs = Date.now();
   const liveEls = [];
 
+  // Live indicator disabled.
+  // The 'synced Xs ago' counter is (a) an AI/vibe-coded tell and
+  // (b) misleading when the data is a static synthetic dataset.
+  // Pages that mark .luma-live keep their static "demo data" label.
   function initLiveIndicator() {
     document.querySelectorAll(".luma-live").forEach((el) => {
       if (!el.querySelector(".dot")) {
@@ -135,34 +121,10 @@
         dot.className = "dot";
         el.prepend(dot);
       }
-      if (!el.querySelector(".age")) {
-        const age = document.createElement("span");
-        age.className = "age";
-        age.textContent = "synced 0s ago";
-        el.appendChild(age);
-      }
-      liveEls.push(el);
-    });
-    setInterval(updateLiveIndicators, 1000);
-    updateLiveIndicators();
-  }
-
-  function updateLiveIndicators() {
-    const ageSec = Math.floor((Date.now() - lastSyncTs) / 1000);
-    let label;
-    if (ageSec < 60) label = `synced ${ageSec}s ago`;
-    else if (ageSec < 3600) label = `synced ${Math.floor(ageSec / 60)}m ago`;
-    else label = `synced ${Math.floor(ageSec / 3600)}h ago`;
-    liveEls.forEach((el) => {
-      const ageEl = el.querySelector(".age");
-      if (ageEl) ageEl.textContent = label;
     });
   }
-
-  function markSync() {
-    lastSyncTs = Date.now();
-    updateLiveIndicators();
-  }
+  function updateLiveIndicators() { /* no-op */ }
+  function markSync() { /* no-op */ }
 
   // -----------------------------------------------------------
   // Button press feedback (universal)

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>luma — try the WhatsApp demo</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
+<title>luma. Try the WhatsApp demo</title>
+<link rel="stylesheet" href="/assets/luma-fx.css?v=20">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -483,7 +483,7 @@
     <h1>TALK TO LUMA.</h1>
     <p class="lede">
       In Lesotho, community health workers text a government-contracted WhatsApp
-      number from their phones — voice memo or text, in Sesotho or English. luma
+      number from their phones. Voice memo or text, in Sesotho or English. luma
       grounds every answer in the official protocols and logs the conversation to
       the dashboards. This page is the same backend, exposed through the browser
       so you can try it without a phone.
@@ -491,8 +491,8 @@
     <!-- Suggestion chips sit below the lede so the user reads → clicks → watches the chat answer on the right -->
     <div class="wa-suggest">
       <span class="label">TRY:</span>
-      <button data-q="My ART patient missed her refill last month — what's the protocol?">ART defaulter</button>
-      <button data-q="Pregnant woman with severe headache and blurred vision — what should I do?">Pre-eclampsia</button>
+      <button data-q="My ART patient missed her refill last month. What's the protocol?">ART defaulter</button>
+      <button data-q="Pregnant woman with severe headache and blurred vision. What should I do?">Pre-eclampsia</button>
       <button data-q="A family member of a TB patient is coughing. What's the next step?">TB contact</button>
       <button data-q="What dose of bedaquiline for a 45kg patient?">Dose request</button>
       <button data-q="How do I test someone for HIV in our clinic?">HIV testing</button>
@@ -524,7 +524,7 @@
           Today
         </div>
         <div class="wa-msg in">
-          Lumela 👋 — I'm luma, the WhatsApp assistant the Lesotho Ministry of Health uses to support CHWs in the field. Send me a question or pick one above.
+          Lumela 👋. I'm luma, the WhatsApp assistant the Lesotho Ministry of Health uses to support CHWs in the field. Send me a question or pick one above.
           <span class="time">9:41<span class="check">✓✓</span></span>
         </div>
       </div>
@@ -560,7 +560,7 @@
       Business API.
     </p>
     <p>
-      Watch the <a href="/log">Audit Log</a> while you chat — your conversations show
+      Watch the <a href="/log">Audit Log</a> while you chat. Your conversations show
       up there in real time, tagged as demo entries. Open the
       <a href="/insights/ministry">Ministry view</a> to see how those interactions
       aggregate into operational dashboards. Or hit the
@@ -627,11 +627,11 @@
     <div class="happened">
       <strong>What happens between send and reply</strong>
       <ol>
-        <li><code>POST /api/demo-chat</code> — your message hits Express</li>
+        <li><code>POST /api/demo-chat</code>. Your message hits Express</li>
         <li>Pre-LLM safety filter checks for dosing/diagnostic patterns</li>
         <li>OpenAI embeds your query, cosine-similarity over the corpus</li>
         <li>Top-3 chunks bundled into Claude's context</li>
-        <li>Claude answers, grounded — or routes to a "general knowledge" fallback if the corpus didn't cover it</li>
+        <li>Claude answers, grounded. Or routes to a "general knowledge" fallback if the corpus didn't cover it</li>
         <li>Post-LLM scrubber catches any unsafe output</li>
         <li>Response logged with sources, severity tags extracted async</li>
       </ol>
@@ -645,7 +645,7 @@
   <span><a href="/api/docs">/API</a> · <a href="/health">/HEALTH</a></span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=18"></script>
+<script src="/assets/luma-fx.js?v=20"></script>
 <script>
   // Live clock in the WhatsApp status bar — updates every minute
   function updateClock() {

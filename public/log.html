@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>luma — audit log</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=18">
+<title>luma. Audit log</title>
+<link rel="stylesheet" href="/assets/luma-fx.css?v=20">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -222,10 +222,10 @@
 </header>
 
 <section class="summary" id="summary">
-  <div class="stat"><div class="num" id="s-total">—</div><div class="label">Total interactions</div></div>
-  <div class="stat"><div class="num" id="s-24h">—</div><div class="label">Last 24 hours</div></div>
-  <div class="stat"><div class="num" id="s-fallback">—</div><div class="label">Fallback (general knowledge)</div></div>
-  <div class="stat"><div class="num" id="s-refused">—</div><div class="label">Refused (out of scope or unsafe)</div></div>
+  <div class="stat"><div class="num" id="s-total">-</div><div class="label">Total interactions</div></div>
+  <div class="stat"><div class="num" id="s-24h">-</div><div class="label">Last 24 hours</div></div>
+  <div class="stat"><div class="num" id="s-fallback">-</div><div class="label">Fallback (general knowledge)</div></div>
+  <div class="stat"><div class="num" id="s-refused">-</div><div class="label">Refused (out of scope or unsafe)</div></div>
 </section>
 
 <main id="log"></main>
@@ -315,7 +315,7 @@
   load();
   setInterval(load, 30000);
 </script>
-<script src="/assets/luma-fx.js?v=18"></script>
+<script src="/assets/luma-fx.js?v=20"></script>
 
 </body>
 </html>

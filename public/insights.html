@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma. Insights</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=21">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=23">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -135,7 +135,7 @@
     display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 24px; margin-bottom: 32px;
   }
-  .stat { border-left: 3px solid var(--green); padding-left: 14px; }
+  .stat {  padding-left: 14px; }
   .stat .num { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; line-height: 1; }
   .stat .num.small { font-size: 22px; }
   .stat .label {
@@ -262,7 +262,7 @@
 
   .confidence-banner {
     background: rgba(198,139,63,0.15);
-    border-left: 3px solid var(--amber);
+    
     padding: 12px 16px; margin-bottom: 24px;
     font-size: 13px;
   }
@@ -405,7 +405,7 @@
     font-size: 9px; padding: 2px 7px; letter-spacing: 0.10em;
     font-weight: 800; border-radius: 1px;
     line-height: 1;
-    animation: lumaPulse 2s ease-out infinite;
+    
     box-shadow: 0 0 0 0 rgba(177,74,63,0.5);
     flex-shrink: 0;
   }
@@ -606,7 +606,7 @@
   <a href="/try">TRY IT</a>
   <a href="/log" class="right-link">AUDIT LOG</a>
   <a href="/api/docs" class="right-link">API DOCS</a>
-  <a href="/methodology" class="right-link">METHODOLOGY →</a>
+  <a href="/methodology" class="right-link">METHODOLOGY</a>
 </div>
 
 <div class="demo-banner">
@@ -675,7 +675,7 @@
   <span><a id="api-link" href="#">/API</a> · <a href="/health">/HEALTH</a></span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=21"></script>
+<script src="/assets/luma-fx.js?v=23"></script>
 <script>
   // Determine view from URL path: /insights/pharma → pharma
   const pathParts = window.location.pathname.split("/").filter(Boolean);

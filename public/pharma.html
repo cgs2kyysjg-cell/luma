@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma RWE. For pharma</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=21">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=23">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -61,7 +61,7 @@
     font-size: 18px; line-height: 1.5; color: rgba(26,26,26,0.85); max-width: 50ch;
   }
   .hero .right-block {
-    border-left: 3px solid var(--green); padding-left: 18px;
+     padding-left: 18px;
     font-size: 12px; color: rgba(26,26,26,0.75);
   }
   .hero .right-block strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 6px; }
@@ -93,7 +93,7 @@
   .snap-header .snap-dot {
     width: 7px; height: 7px; border-radius: 50%;
     background: #4A8E3F;
-    animation: lumaPulse 2s ease-out infinite;
+    
     box-shadow: 0 0 0 0 rgba(74,142,63,0.5);
     flex-shrink: 0;
   }
@@ -172,9 +172,9 @@
   @keyframes snapFillIn { to { opacity: 1; } }
   .snap-spark .head-dot {
     fill: var(--green);
-    animation: lumaPulse 2.4s ease-out infinite;
+    
     opacity: 0;
-    animation: snapDotIn 0.4s ease-out forwards 1.7s, lumaPulse 2.4s ease-out infinite 2.1s;
+    animation: snapDotIn 0.4s ease-out forwards 1.7s;
   }
   @keyframes snapDotIn { to { opacity: 1; } }
 
@@ -341,7 +341,7 @@
   <a href="/try">TRY IT</a>
   <a href="/log" class="right-link">AUDIT LOG</a>
   <a href="/api/docs" class="right-link">API DOCS</a>
-  <a href="/methodology" class="right-link">METHODOLOGY →</a>
+  <a href="/methodology" class="right-link">METHODOLOGY</a>
 </div>
 
 <div class="demo-banner">
@@ -576,7 +576,7 @@
     .tss-ctx-v { color: var(--paper); font-weight: 700; }
     .tss-ctx-dot {
       width: 6px; height: 6px; border-radius: 50%; background: #6CC85B;
-      animation: lumaPulse 2s ease-out infinite;
+      
       box-shadow: 0 0 0 0 rgba(108,200,91,0.5);
     }
 
@@ -702,7 +702,7 @@
     .tss-preview-head .live-pip {
       width: 6px; height: 6px; border-radius: 50%;
       background: #6CC85B;
-      animation: lumaPulse 2s ease-out infinite;
+      
     }
     .tss-preview-head .copy-btn {
       margin-left: auto;
@@ -783,7 +783,7 @@
     .tss-table tr.below-min { opacity: 0.45; }
     .tss-meta { font-size: 11px; color: rgba(26,26,26,0.6); margin-top: 14px; font-style: italic; }
     .tss-method {
-      background: rgba(66,84,66,0.06); border-left: 3px solid var(--green);
+      background: rgba(66,84,66,0.06); 
       padding: 12px 16px; margin-top: 14px; font-size: 12px; line-height: 1.5;
       color: var(--ink);
     }
@@ -937,7 +937,7 @@
       border-bottom: 1px solid rgba(26,26,26,0.15);
     }
     .cb-result-card .summary .ro {
-      border-left: 3px solid var(--green); padding-left: 12px;
+       padding-left: 12px;
     }
     .cb-result-card .summary .ro .v {
       font-size: 32px; font-weight: 800; letter-spacing: -0.02em;
@@ -1274,7 +1274,7 @@
   <h3>EARLY CONVERSATIONS ONLY.</h3>
   <p>If you're a pharma RWE team, CRO, or biostats firm interested in early conversations while we design the Lesotho program, we'd love to talk. The first three commercial conversations will shape what gets built next.</p>
   <a href="mailto:sebastian.r.buck@gmail.com?subject=luma%20RWE%20%E2%80%94%20early%20conversation" class="btn">SCHEDULE A CONVERSATION</a>
-  <a href="/insights/pharma" class="btn outline">VIEW DEMO DATA →</a>
+  <a href="/insights/pharma" class="btn outline">VIEW DEMO DATA</a>
 </div>
 
 <footer>
@@ -1283,7 +1283,7 @@
   · <a href="/api/docs">API DOCS</a></span>
 </footer>
 
-<script src="/assets/luma-fx.js?v=21"></script>
+<script src="/assets/luma-fx.js?v=23"></script>
 <script>
   // ----- Fire counter animations on the LIVE SNAPSHOT panel -----
   document.addEventListener("DOMContentLoaded", () => {

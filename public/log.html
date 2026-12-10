@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>luma. Audit log</title>
-<link rel="stylesheet" href="/assets/luma-fx.css?v=20">
+<link rel="stylesheet" href="/assets/luma-fx.css?v=21">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
   :root {
@@ -39,7 +39,7 @@
   }
   .nav a.active { background: var(--green); color: var(--paper); }
   .nav a:hover:not(.active) { background: rgba(26,26,26,0.05); }
-  .nav a.right-link { margin-left: auto; border-right: 0; border-left: 1px solid var(--ink); }
+  .nav a.right-link { }
   .nav a.right-link + .right-link { margin-left: 0; }
   .beta-pill {
     display: inline-block; margin-left: 6px; padding: 1px 6px;
@@ -190,7 +190,7 @@
 <body>
 
 <div class="nav">
-  <a href="/" class="home-link">luma</a><span class="proto-tag">Prototype · Demo data</span>
+  <a href="/" class="home-link">luma</a>
   <a href="/why-now" class="tactile">WHY NOW</a>
   <a href="/insights/ministry" id="nav-insights">INSIGHTS</a>
   <a href="/scale">AT SCALE</a>
@@ -315,7 +315,7 @@
   load();
   setInterval(load, 30000);
 </script>
-<script src="/assets/luma-fx.js?v=20"></script>
+<script src="/assets/luma-fx.js?v=21"></script>
 
 </body>
 </html>

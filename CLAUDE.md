@@ -85,6 +85,14 @@ Current narrative: *"Aid comes and goes. Capability stays."* / *"Whether or not 
 - Free tier sleeps after ~15 min of inactivity; first load after idle takes ~30s cold-start.
 - When bumping shared `luma-fx.css` or `luma-fx.js`, bump the `?v=N` cache-bust query across all HTML files. Current version: check `grep -oE 'luma-fx\.css\?v=[0-9]+' public/index.html`.
 
+## Twilio / WhatsApp integration status
+
+- `src/twilio.js` is a real integration (not a stub): it reads `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`, instantiates the SDK, sends messages, and verifies inbound signatures.
+- `server.js` exposes `POST /webhooks/twilio/whatsapp` with signature check, Whisper transcription of voice notes, RAG retrieval, Claude reply, and `sendWhatsApp()` back out.
+- Local `.env` exists with the four Twilio/Anthropic/OpenAI/PUBLIC_BASE_URL keys (git-ignored). Render env vars need to be set the same way for the hosted site to serve inbound WhatsApp.
+- Sandbox test: text `join <keyword>` to `+1 415 523 8886`, then any message. Prod needs a Twilio WhatsApp Business sender approval (1–2 weeks).
+- If `USE_MOCK_APIS=true` is set, the whole chain mocks out — useful for local dev without keys.
+
 ## Repo layout
 
 ```
